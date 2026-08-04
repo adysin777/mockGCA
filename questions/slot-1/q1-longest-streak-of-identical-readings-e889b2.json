@@ -1,0 +1,148 @@
+{
+  "title": "Longest Streak of Identical Readings",
+  "slot": 1,
+  "difficulty": "warmup",
+  "targetMinutes": 8,
+  "tags": {
+    "topics": ["arrays", "counting"],
+    "patterns": [],
+    "dataStructures": ["array"],
+    "complexityTarget": "O(n)",
+    "skills": ["edge-cases", "off-by-one"],
+    "custom": ["warmup"]
+  },
+  "prompt": {
+    "markdown": "A sensor reports a reading once per second. A *streak* is a maximal run of consecutive\nseconds in which the reading did not change.\n\nGiven the readings in chronological order, return the length of the longest streak.\nIf there are no readings, return 0.",
+    "examples": [
+      {
+        "input": [
+          [1, 1, 2, 2, 2, 3]
+        ],
+        "expected": 3,
+        "explanation": "The run of three 2s is the longest."
+      },
+      {
+        "input": [
+          [4, 5, 6]
+        ],
+        "expected": 1,
+        "explanation": "No value repeats, so every streak has length 1."
+      }
+    ],
+    "constraints": ["0 <= readings.length <= 10^5", "-10^9 <= readings[i] <= 10^9"]
+  },
+  "signature": {
+    "functionName": "longest_streak",
+    "params": [
+      {
+        "name": "readings",
+        "type": "int[]",
+        "description": "Readings in chronological order."
+      }
+    ],
+    "returns": {
+      "type": "int",
+      "description": "Length of the longest streak."
+    }
+  },
+  "compare": {
+    "mode": "exact"
+  },
+  "tests": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "visible": true,
+      "input": [
+        [1, 1, 2, 2, 2, 3]
+      ],
+      "expected": 3
+    },
+    {
+      "id": "ex2",
+      "kind": "example",
+      "visible": true,
+      "input": [
+        [4, 5, 6]
+      ],
+      "expected": 1
+    },
+    {
+      "id": "e1",
+      "kind": "edge",
+      "visible": false,
+      "input": [
+        []
+      ],
+      "expected": 0
+    },
+    {
+      "id": "e2",
+      "kind": "edge",
+      "visible": false,
+      "input": [
+        [7]
+      ],
+      "expected": 1
+    },
+    {
+      "id": "e3",
+      "kind": "edge",
+      "visible": false,
+      "input": [
+        [9, 9, 9, 9]
+      ],
+      "expected": 4
+    },
+    {
+      "id": "e4",
+      "kind": "edge",
+      "visible": false,
+      "input": [
+        [1, 1, 2, 1, 1, 1]
+      ],
+      "expected": 3
+    },
+    {
+      "id": "e5",
+      "kind": "edge",
+      "visible": false,
+      "input": [
+        [0, 0, 1, 1]
+      ],
+      "expected": 2
+    },
+    {
+      "id": "e6",
+      "kind": "edge",
+      "visible": false,
+      "input": [
+        [-3, -3, -3, 5]
+      ],
+      "expected": 3
+    }
+  ],
+  "timeoutMs": 3000,
+  "referenceSolutions": {
+    "python": "def longest_streak(readings):\n    if not readings:\n        return 0\n    best = run = 1\n    for i in range(1, len(readings)):\n        run = run + 1 if readings[i] == readings[i - 1] else 1\n        if run > best:\n            best = run\n    return best\n",
+    "javascript": "function longest_streak(readings) {\n  if (readings.length === 0) return 0;\n  let best = 1;\n  let run = 1;\n  for (let i = 1; i < readings.length; i++) {\n    run = readings[i] === readings[i - 1] ? run + 1 : 1;\n    if (run > best) best = run;\n  }\n  return best;\n}\n"
+  },
+  "id": "q1-longest-streak-of-identical-readings-e889b2",
+  "schemaVersion": 1,
+  "status": "validated",
+  "provenance": {
+    "source": "handwritten",
+    "author": "mockGCA seed bank"
+  },
+  "validation": {
+    "validatedAt": "2026-01-01T00:00:00.000Z",
+    "languagesVerified": ["python", "javascript"],
+    "refSolutionPassesAll": true
+  },
+  "stats": {
+    "timesServed": 0,
+    "avgPassRate": null
+  },
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-01-01T00:00:00.000Z"
+}

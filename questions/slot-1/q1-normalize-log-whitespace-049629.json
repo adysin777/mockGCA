@@ -1,0 +1,127 @@
+{
+  "title": "Normalize Log Whitespace",
+  "slot": 1,
+  "difficulty": "warmup",
+  "targetMinutes": 6,
+  "tags": {
+    "topics": ["strings", "parsing"],
+    "patterns": [],
+    "dataStructures": ["string"],
+    "complexityTarget": "O(n)",
+    "skills": ["edge-cases", "careful-reading"],
+    "custom": ["warmup"]
+  },
+  "prompt": {
+    "markdown": "A log ingester receives message lines that have been mangled by inconsistent formatting.\n\nGiven a line of text, produce a cleaned version in which:\n\n- every run of one or more whitespace characters is replaced by a single space, and\n- there is no leading or trailing whitespace.\n\nWhitespace means spaces, tabs, and newlines.",
+    "examples": [
+      {
+        "input": ["  user   logged    in "],
+        "expected": "user logged in"
+      },
+      {
+        "input": ["already clean"],
+        "expected": "already clean",
+        "explanation": "Nothing to change."
+      }
+    ],
+    "constraints": ["0 <= text.length <= 10^5", "text contains printable ASCII and whitespace"]
+  },
+  "signature": {
+    "functionName": "normalize_whitespace",
+    "params": [
+      {
+        "name": "text",
+        "type": "string",
+        "description": "The raw log line."
+      }
+    ],
+    "returns": {
+      "type": "string",
+      "description": "The cleaned line."
+    }
+  },
+  "compare": {
+    "mode": "exact"
+  },
+  "tests": [
+    {
+      "id": "ex1",
+      "kind": "example",
+      "visible": true,
+      "input": ["  user   logged    in "],
+      "expected": "user logged in"
+    },
+    {
+      "id": "ex2",
+      "kind": "example",
+      "visible": true,
+      "input": ["already clean"],
+      "expected": "already clean"
+    },
+    {
+      "id": "e1",
+      "kind": "edge",
+      "visible": false,
+      "input": [""],
+      "expected": ""
+    },
+    {
+      "id": "e2",
+      "kind": "edge",
+      "visible": false,
+      "input": ["     "],
+      "expected": ""
+    },
+    {
+      "id": "e3",
+      "kind": "edge",
+      "visible": false,
+      "input": ["single"],
+      "expected": "single"
+    },
+    {
+      "id": "e4",
+      "kind": "edge",
+      "visible": false,
+      "input": ["\t tabs \t and \n newlines \n"],
+      "expected": "tabs and newlines"
+    },
+    {
+      "id": "e5",
+      "kind": "edge",
+      "visible": false,
+      "input": [" a "],
+      "expected": "a"
+    },
+    {
+      "id": "e6",
+      "kind": "edge",
+      "visible": false,
+      "input": ["a  b  c"],
+      "expected": "a b c"
+    }
+  ],
+  "timeoutMs": 3000,
+  "referenceSolutions": {
+    "python": "def normalize_whitespace(text):\n    return ' '.join(text.split())\n",
+    "javascript": "function normalize_whitespace(text) {\n  return text.split(/\\s+/).filter(Boolean).join(' ');\n}\n"
+  },
+  "id": "q1-normalize-log-whitespace-049629",
+  "schemaVersion": 1,
+  "status": "validated",
+  "provenance": {
+    "source": "handwritten",
+    "author": "mockGCA seed bank"
+  },
+  "validation": {
+    "validatedAt": "2026-01-01T00:00:00.000Z",
+    "languagesVerified": ["python", "javascript"],
+    "refSolutionPassesAll": true
+  },
+  "stats": {
+    "timesServed": 0,
+    "avgPassRate": null
+  },
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-01-01T00:00:00.000Z"
+}

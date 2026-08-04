@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+.env
+.env.local
+
+# Local run data (exam history, user-generated questions when using --bank .mockgca)
+.mockgca/
+coverage/

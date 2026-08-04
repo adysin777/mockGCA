@@ -1,0 +1,59 @@
+{
+  "name": "mockgca",
+  "version": "0.1.0",
+  "description": "Local, offline-friendly simulator for the CodeSignal-style General Coding Assessment, with an AI-refilled question bank.",
+  "keywords": [
+    "gca",
+    "codesignal",
+    "coding-assessment",
+    "interview-prep",
+    "practice",
+    "claude"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "bin": {
+    "mockgca": "dist/server/cli.js"
+  },
+  "main": "dist/server/cli.js",
+  "files": [
+    "dist",
+    "questions",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "npm run build:server && npm run build:web",
+    "build:server": "tsc -p tsconfig.json",
+    "build:web": "vite build",
+    "dev": "tsx watch src/server/cli.ts --dev",
+    "dev:web": "vite",
+    "start": "node dist/server/cli.js",
+    "prepare": "node scripts/prepare.mjs",
+    "seed:build": "tsx scripts/build-seed.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.web.json --noEmit"
+  },
+  "dependencies": {
+    "fastify": "^5.2.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/react": "^19.0.7",
+    "@types/react-dom": "^19.0.3",
+    "@vitejs/plugin-react": "^4.3.4",
+    "monaco-editor": "^0.52.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.7",
+    "vitest": "^2.1.8"
+  }
+}
