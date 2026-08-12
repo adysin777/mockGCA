@@ -15,7 +15,7 @@
 import { spawn } from 'node:child_process';
 import type { AppConfig, ProviderId } from '../config.js';
 
-export const DEFAULT_MODEL = 'claude-opus-5';
+export const DEFAULT_MODEL = 'claude-sonnet-5';
 
 export interface CompletionRequest {
   system: string;

@@ -104,7 +104,7 @@ losing the work.
 
 mockGCA auto-detects whichever is available and prefers the CLI, since it costs nothing
 extra if you already have a subscription. Force one with `--provider`, and pick a model
-with `--model` (default `claude-opus-5`). No key is ever written to disk.
+with `--model` (default `claude-sonnet-5`). No key is ever written to disk.
 
 ## Tags and indexing
 
@@ -126,7 +126,7 @@ can always tell where a question came from:
   "status": "validated",                     // draft | validated | retired
   "provenance": {
     "source": "handwritten",                 // or "ai-generated" / "imported"
-    "provider": "claude-code", "model": "claude-opus-5",
+    "provider": "claude-code", "model": "claude-sonnet-5",
     "promptVersion": "gen-v1", "webSearchUsed": true,
     "noveltyCheck": { "nearestId": "…", "similarity": 0.12 }
   },

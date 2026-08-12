@@ -30,12 +30,15 @@ export class ClaudeCodeProvider implements AIProvider {
   constructor(
     private readonly command: string,
     readonly model: string,
+    /** Args inserted before the CLI's own flags, e.g. when `command` is a launcher. */
+    private readonly prefixArgs: string[] = [],
   ) {}
 
   async complete(request: CompletionRequest): Promise<CompletionResult> {
     const tools = request.allowWebSearch ? ['WebSearch', 'WebFetch'] : [];
 
     const args = [
+      ...this.prefixArgs,
       '-p',
       '--output-format',
       'json',
@@ -150,13 +153,38 @@ export class ClaudeCodeProvider implements AIProvider {
       );
 
       child.on('close', (code) => {
-        if (code === 0) finish(null, stdout);
-        else finish(new ProviderError(`the CLI exited with code ${code}: ${stderr.trim().slice(0, 500)}`, this.id));
+        // The CLI reports real failures ("Not logged in · Please run /login", quota
+        // errors, API errors) as a well-formed JSON envelope on stdout *and* exits
+        // non-zero. Hand that envelope back so complete() can surface the actual
+        // reason; the exit code alone tells the user nothing actionable.
+        if (code === 0 || looksLikeEnvelope(stdout)) {
+          finish(null, stdout);
+          return;
+        }
+        const detail = stderr.trim() || stdout.trim();
+        finish(
+          new ProviderError(
+            `the CLI exited with code ${code}${detail ? `: ${detail.slice(0, 500)}` : ''}`,
+            this.id,
+          ),
+        );
       });
 
       child.stdin.write(prompt);
       child.stdin.end();
     });
+  }
+}
+
+/** True when stdout holds the CLI's JSON result envelope rather than raw noise. */
+function looksLikeEnvelope(stdout: string): boolean {
+  const trimmed = stdout.trim();
+  if (!trimmed.startsWith('{')) return false;
+  try {
+    const parsed = JSON.parse(trimmed) as { type?: unknown };
+    return typeof parsed === 'object' && parsed !== null && parsed.type === 'result';
+  } catch {
+    return false;
   }
 }
 
